@@ -1,8 +1,8 @@
-$mainColor: #22232c;
+$mainColor: #141820;
 $textColor: #c1c2c5;
 $mainFont: Roboto;
 
-$secondaryColor: rgba(12, 12, 12, 0.4);
+$secondaryColor: #232a35;
 $secondaryColorHighlight: #33343f;
 $secondaryColorLight: rgba(0, 0, 0, 0.5);
 $secondaryColorDark: rgba(12, 12, 12, 0.8);
@@ -10,7 +10,7 @@ $secondaryColorDark: rgba(12, 12, 12, 0.8);
 $gridCols: 5;
 $gridRows: 5;
 $gridSize: 10.2vh;
-$gridGap: 2px;
+$gridGap: 6px;
 $containerSize: calc(#{$gridRows} * #{$gridSize + 0.22vh} + #{$gridRows} * #{$gridGap});
 
 body {
@@ -148,16 +148,24 @@ body.inv-dragging {
     align-items: center;
   }
 
+  .inventory-control-logo {
+    width: 12vh !important;
+    max-width: 12vh !important;
+    height: auto;
+    pointer-events: none;
+  }
+
   .inventory-control-input {
     transition: 200ms;
     padding: 16px 8px;
-    border-radius: 2.5%;
+    border-radius: 11.5%;
     font-family: $mainFont;
     font-size: 16px;
+    width: 68%;
     text-align: center;
     outline: none;
     border: none;
-    color: #fff;
+    color: $textColor;
     background-color: $secondaryColor;
     &:focus-within {
       background-color: $secondaryColorDark;
@@ -166,15 +174,15 @@ body.inv-dragging {
 
   .inventory-control-button {
     font-size: 14px;
-    color: #fff;
+    color: $textColor;
     background-color: $secondaryColor;
     transition: 200ms;
     padding: 12px 8px;
-    border-radius: 2.5%;
+    border-radius: 11.5%;
     border: none;
     text-transform: uppercase;
     font-family: $mainFont;
-    width: 100%;
+    width: 75%;
     font-weight: 500;
     &:hover {
       background-color: $secondaryColorDark;
@@ -233,7 +241,7 @@ body.inv-dragging {
 .divider {
   width: 100%;
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(221, 15, 15, 0.12);
 }
 
 .useful-controls-button {
@@ -248,7 +256,7 @@ body.inv-dragging {
   display: flex;
   justify-content: center;
   align-items: center;
-  fill: white;
+  fill: $textColor;
   border-radius: 5% !important;
   background-color: $secondaryColor !important;
   &:hover {
@@ -282,13 +290,36 @@ body.inv-dragging {
   }
 }
 
+.inventory-grid-main {
+  display: flex;
+  flex-direction: column;
+}
+
 .inventory-grid-container {
   display: grid;
   height: $containerSize;
   grid-template-columns: repeat($gridCols, $gridSize);
+    margin-top: 1vh;           // gap between weight bar and slots
   grid-auto-rows: $gridSize + 0.22vh;
   gap: $gridGap;
   overflow-y: scroll;
+}
+
+.inventory-grid-body {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;     // line up the bottoms
+  gap: 10px;
+}
+
+.inventory-hotbar-column {
+  display: grid;
+  grid-template-columns: $gridSize;
+  grid-auto-rows: $gridSize + 0.22vh;
+  gap: $gridGap;
+  height: $containerSize;    // same height as the grid
+  align-content: start;
+  flex-shrink: 0;
 }
 
 // inventory slots
@@ -296,7 +327,7 @@ body.inv-dragging {
   background-color: $secondaryColor;
   background-repeat: no-repeat;
   background-position: center;
-  border-radius: 2.5%;
+  border-radius: 11.9%;
   image-rendering: -webkit-optimize-contrast;
   position: relative;
   background-size: 7vh;
@@ -310,8 +341,8 @@ body.inv-dragging {
   background-color: $mainColor;
   color: $textColor;
   text-align: center;
-  border-bottom-left-radius: 0.25vh;
-  border-bottom-right-radius: 0.25vh;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
   border-top-color: rgba(0, 0, 0, 0.2);
   border-top-style: inset;
   border-top-width: 1px;
@@ -329,11 +360,11 @@ body.inv-dragging {
 }
 
 .inventory-slot-number {
-  background-color: white;
-  color: black;
+  background-color: #232a35;
+  color: $textColor;
   height: 12px;
-  border-top-left-radius: 0.25vh;
-  border-bottom-right-radius: 0.25vh;
+  border-top-left-radius: 8px;
+  border-bottom-right-radius: 8px;
   padding: 3px;
   font-size: 12px;
   font-family: $mainFont;
@@ -519,12 +550,19 @@ body.inv-dragging {
   overflow: hidden;
 }
 
-.weight-bar {
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px inset rgba(0, 0, 0, 0.1);
-  height: 0.8vh;
-  border-radius: 5%;
-  overflow: hidden;
+.weight-bar--segmented {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 2px;
+  height: 8px;
+  background: transparent;
+  border: none;
+  overflow: visible;
+}
+
+.weight-bar__seg {
+  border-radius: 1px;
+  transition: background-color 0.15s ease;
 }
 
 .transition-fade-enter {
@@ -562,3 +600,28 @@ body.inv-dragging {
   transform: translateY(200px);
   transition: all 200ms;
 }
+
+.inventory-slot .item-hotslot-header-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+
+.inventory-slot .item-hotslot-header-wrapper .inventory-slot-number {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+}
+
+.inventory-slot .item-hotslot-header-wrapper .item-slot-info-wrapper {
+  flex: 1 !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.inventory-slot .item-hotslot-header-wrapper .item-slot-info-wrapper p:last-child {
+  position: absolute !important;
+  top: 3px;
+  right: 3px;
+}
+

@@ -82,6 +82,13 @@ const InventoryControl: React.FC = () => {
       <UsefulControls infoVisible={infoVisible} setInfoVisible={setInfoVisible} />
       <div className="inventory-control">
         <div className="inventory-control-wrapper">
+        <img
+          className="inventory-control-logo"
+          src="nui://ox_inventory/web/images/onedrop_logo.png"
+          alt=""
+          draggable={false}
+          style={{ width: '12vh', height: 'auto', pointerEvents: 'none' }}
+        />
           <input
             className="inventory-control-input"
             type="text"
@@ -107,9 +114,9 @@ const InventoryControl: React.FC = () => {
           >
             {Locale.ui_give || 'Give'}
           </button>
-          <button className="inventory-control-button" onClick={() => fetchNui('exit')}>
+          {/* <button className="inventory-control-button" onClick={() => fetchNui('exit')}>
             {Locale.ui_close || 'Close'}
-          </button>
+          </button> */}
         </div>
       </div>
 
